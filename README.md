@@ -4,6 +4,24 @@ Projeto A3 — Gestão e Qualidade de Software (2026.2).
 
 Valida, formata e gera CPF e CNPJ, incluindo o **CNPJ alfanumérico** (com letras), que a Receita Federal emite desde julho de 2026. O núcleo (`validador/`) é escrito em Python puro, sem dependências. Sobre ele há um site local: o servidor (`servidor.py`, só biblioteca padrão) e a interface (`web/`). Só os testes usam bibliotecas externas.
 
+## Integrantes
+
+| Nome | RA | Papel no projeto |
+| --- | --- | --- |
+| André Fiordiluglio Vassoler | 82514529 | Revisor |
+| Gabriel Alves Sanguini | 825145555 | Testador |
+| Gustavo Henrique Alves | 8261107610 | Desenvolvedor |
+| Raekwon Onirele Santos Aleixo | 825162320 | Responsável pela qualidade (SQA) |
+
+## Versões
+
+| Tag | O que tem |
+| --- | --- |
+| `v0.1.0-alpha` | Versão de 15/11: núcleo do validador e 53 testes, escritos com TDD |
+| `v0.9.0-beta` | Versão de 29/11: servidor e site, 178 testes (caixa preta, valor limite e BDD), testes de propriedade e as medições em `docs/evidencias/` |
+
+O repositório foi criado em 29/11 e o histórico foi montado a partir das duas versões: o primeiro commit é a versão de 15/11, e os seguintes acrescentam, por partes, o que foi feito até 29/11. As branches seguem o Git Flow adaptado: as mudanças entram pela `develop` e chegam à `main` por merge.
+
 ## Como rodar
 
 Precisa de Python 3.10 ou mais novo.
