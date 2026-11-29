@@ -1,0 +1,20 @@
+[project]
+name = "validador-cpf-cnpj"
+version = "0.1.0"
+description = "Validador de CPF e CNPJ (numérico e alfanumérico) — Projeto A3 de Gestão e Qualidade de Software"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-v"
+
+[tool.coverage.run]
+branch = true
+source = ["validador"]
+
+[tool.coverage.report]
+show_missing = true
+
+[tool.mutmut]
+paths_to_mutate = ["validador/"]

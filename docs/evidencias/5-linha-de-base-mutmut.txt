@@ -1,0 +1,71 @@
+Linha de base do experimento — mutation testing (mutmut 3.8.1)
+Suíte medida: primeira etapa de testes (53 testes, 100% de cobertura de linhas e branches)
+Comando: mutmut run && mutmut results
+
+Mutantes gerados: 192
+Mortos pelos testes: 177
+Sobreviventes: 15
+Mutation score: 92,2%
+
+Cada bloco abaixo mostra a linha original (-) e a mudança que NENHUM teste percebeu (+).
+
+== validador.cpf.x_limpar__mutmut_17
+-    return cpf.replace(".", "").replace("-", "").replace(" ", "")
++    return cpf.replace(".", "").replace("-", "").replace("XX XX", "")
+
+== validador.cpf.x_limpar__mutmut_18
+-    return cpf.replace(".", "").replace("-", "").replace(" ", "")
++    return cpf.replace(".", "").replace("-", "").replace(" ", "XXXX")
+
+== validador.cpf.x_calcular_digito__mutmut_27
+-    return 0 if resto < 2 else 11 - resto
++    return 0 if resto <= 2 else 11 - resto
+
+== validador.cpf.x_calcular_digito__mutmut_28
+-    return 0 if resto < 2 else 11 - resto
++    return 0 if resto < 3 else 11 - resto
+
+== validador.cpf.x_formatar__mutmut_5
+-        raise ValueError(f"O CPF precisa ter {TAMANHO} dígitos: {cpf!r}")
++        raise ValueError(None)
+
+== validador.cpf.x_gerar__mutmut_9
+-        if len(set(base)) > 1:  # evita bases como 000000000
++        if len(set(base)) > 2:  # evita bases como 000000000
+
+== validador.cnpj.x_limpar__mutmut_1
+-    for simbolo in "./- ":
++    for simbolo in "XX./- XX":
+
+== validador.cnpj.x__tem_formato_de_cnpj__mutmut_4
+-    base, digitos = texto[:12], texto[12:]
++    base, digitos = texto[:13], texto[12:]
+
+== validador.cnpj.x__tem_formato_de_cnpj__mutmut_5
+-    base, digitos = texto[:12], texto[12:]
++    base, digitos = texto[:12], texto[13:]
+
+== validador.cnpj.x__tem_formato_de_cnpj__mutmut_6
+-    return all(c in CARACTERES_DA_BASE for c in base) and all(c in DIGITOS for c in digitos)
++    return all(c in CARACTERES_DA_BASE for c in base) or all(c in DIGITOS for c in digitos)
+
+== validador.cnpj.x_calcular_digito__mutmut_24
+-    return 0 if resto < 2 else 11 - resto
++    return 0 if resto <= 2 else 11 - resto
+
+== validador.cnpj.x_calcular_digito__mutmut_25
+-    return 0 if resto < 2 else 11 - resto
++    return 0 if resto < 3 else 11 - resto
+
+== validador.cnpj.x_formatar__mutmut_5
+-        raise ValueError(f"O CNPJ precisa ter {TAMANHO} caracteres: {cnpj!r}")
++        raise ValueError(None)
+
+== validador.cnpj.x_gerar__mutmut_3
+-    caracteres = CARACTERES_DA_BASE if alfanumerico else DIGITOS
++    caracteres = CARACTERES_DA_BASE if (alfanumerico) and False else DIGITOS
+
+== validador.cnpj.x_gerar__mutmut_13
+-        if len(set(base)) > 1:  # evita bases como 000000000000
++        if len(set(base)) > 2:  # evita bases como 000000000000
+

@@ -1,0 +1,157 @@
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF                      [100%]
+=================================== FAILURES ===================================
+E   AttributeError: module 'validador.cnpj' has no attribute 'valor_do_caractere'
+tests/test_cnpj.py:22: AttributeError: module 'validador.cnpj' has no attribute 'valor_do_caractere'
+E   AttributeError: module 'validador.cnpj' has no attribute 'valor_do_caractere'
+tests/test_cnpj.py:22: AttributeError: module 'validador.cnpj' has no attribute 'valor_do_caractere'
+E   AttributeError: module 'validador.cnpj' has no attribute 'valor_do_caractere'
+tests/test_cnpj.py:22: AttributeError: module 'validador.cnpj' has no attribute 'valor_do_caractere'
+E   AttributeError: module 'validador.cnpj' has no attribute 'valor_do_caractere'
+tests/test_cnpj.py:22: AttributeError: module 'validador.cnpj' has no attribute 'valor_do_caractere'
+E   AttributeError: module 'validador.cnpj' has no attribute 'calcular_digitos_verificadores'
+tests/test_cnpj.py:32: AttributeError: module 'validador.cnpj' has no attribute 'calcular_digitos_verificadores'
+E   AttributeError: module 'validador.cnpj' has no attribute 'calcular_digitos_verificadores'
+tests/test_cnpj.py:37: AttributeError: module 'validador.cnpj' has no attribute 'calcular_digitos_verificadores'
+E   AttributeError: module 'validador.cnpj' has no attribute 'calcular_digito'
+tests/test_cnpj.py:43: AttributeError: module 'validador.cnpj' has no attribute 'calcular_digito'
+E   AttributeError: module 'validador.cnpj' has no attribute 'validar'
+tests/test_cnpj.py:63: AttributeError: module 'validador.cnpj' has no attribute 'validar'
+E   AttributeError: module 'validador.cnpj' has no attribute 'validar'
+tests/test_cnpj.py:63: AttributeError: module 'validador.cnpj' has no attribute 'validar'
+E   AttributeError: module 'validador.cnpj' has no attribute 'validar'
+tests/test_cnpj.py:63: AttributeError: module 'validador.cnpj' has no attribute 'validar'
+E   AttributeError: module 'validador.cnpj' has no attribute 'validar'
+tests/test_cnpj.py:63: AttributeError: module 'validador.cnpj' has no attribute 'validar'
+E   AttributeError: module 'validador.cnpj' has no attribute 'validar'
+tests/test_cnpj.py:63: AttributeError: module 'validador.cnpj' has no attribute 'validar'
+E   AttributeError: module 'validador.cnpj' has no attribute 'validar'
+tests/test_cnpj.py:63: AttributeError: module 'validador.cnpj' has no attribute 'validar'
+E   AttributeError: module 'validador.cnpj' has no attribute 'validar'
+tests/test_cnpj.py:79: AttributeError: module 'validador.cnpj' has no attribute 'validar'
+E   AttributeError: module 'validador.cnpj' has no attribute 'validar'
+tests/test_cnpj.py:79: AttributeError: module 'validador.cnpj' has no attribute 'validar'
+E   AttributeError: module 'validador.cnpj' has no attribute 'validar'
+tests/test_cnpj.py:84: AttributeError: module 'validador.cnpj' has no attribute 'validar'
+E   AttributeError: module 'validador.cnpj' has no attribute 'validar'
+tests/test_cnpj.py:96: AttributeError: module 'validador.cnpj' has no attribute 'validar'
+E   AttributeError: module 'validador.cnpj' has no attribute 'validar'
+tests/test_cnpj.py:96: AttributeError: module 'validador.cnpj' has no attribute 'validar'
+E   AttributeError: module 'validador.cnpj' has no attribute 'validar'
+tests/test_cnpj.py:96: AttributeError: module 'validador.cnpj' has no attribute 'validar'
+E   AttributeError: module 'validador.cnpj' has no attribute 'validar'
+tests/test_cnpj.py:100: AttributeError: module 'validador.cnpj' has no attribute 'validar'
+E   AttributeError: module 'validador.cnpj' has no attribute 'validar'
+tests/test_cnpj.py:104: AttributeError: module 'validador.cnpj' has no attribute 'validar'
+E   AttributeError: module 'validador.cnpj' has no attribute 'validar'
+tests/test_cnpj.py:109: AttributeError: module 'validador.cnpj' has no attribute 'validar'
+E   AttributeError: module 'validador.cnpj' has no attribute 'validar'
+tests/test_cnpj.py:109: AttributeError: module 'validador.cnpj' has no attribute 'validar'
+E   AttributeError: module 'validador.cnpj' has no attribute 'formatar'
+tests/test_cnpj.py:118: AttributeError: module 'validador.cnpj' has no attribute 'formatar'
+E   AttributeError: module 'validador.cnpj' has no attribute 'formatar'
+tests/test_cnpj.py:122: AttributeError: module 'validador.cnpj' has no attribute 'formatar'
+E   AttributeError: module 'validador.cnpj' has no attribute 'formatar'
+tests/test_cnpj.py:127: AttributeError: module 'validador.cnpj' has no attribute 'formatar'
+E   AttributeError: module 'validador.cnpj' has no attribute 'gerar'
+tests/test_cnpj.py:136: AttributeError: module 'validador.cnpj' has no attribute 'gerar'
+E   AttributeError: module 'validador.cnpj' has no attribute 'validar'
+tests/test_cnpj.py:142: AttributeError: module 'validador.cnpj' has no attribute 'validar'
+E   AttributeError: module 'validador.cpf' has no attribute 'calcular_digitos_verificadores'
+tests/test_cpf.py:19: AttributeError: module 'validador.cpf' has no attribute 'calcular_digitos_verificadores'
+E   AttributeError: module 'validador.cpf' has no attribute 'calcular_digito'
+tests/test_cpf.py:25: AttributeError: module 'validador.cpf' has no attribute 'calcular_digito'
+E   AttributeError: module 'validador.cpf' has no attribute 'validar'
+tests/test_cpf.py:43: AttributeError: module 'validador.cpf' has no attribute 'validar'
+E   AttributeError: module 'validador.cpf' has no attribute 'validar'
+tests/test_cpf.py:43: AttributeError: module 'validador.cpf' has no attribute 'validar'
+E   AttributeError: module 'validador.cpf' has no attribute 'validar'
+tests/test_cpf.py:43: AttributeError: module 'validador.cpf' has no attribute 'validar'
+E   AttributeError: module 'validador.cpf' has no attribute 'validar'
+tests/test_cpf.py:43: AttributeError: module 'validador.cpf' has no attribute 'validar'
+E   AttributeError: module 'validador.cpf' has no attribute 'validar'
+tests/test_cpf.py:59: AttributeError: module 'validador.cpf' has no attribute 'validar'
+E   AttributeError: module 'validador.cpf' has no attribute 'validar'
+tests/test_cpf.py:59: AttributeError: module 'validador.cpf' has no attribute 'validar'
+E   AttributeError: module 'validador.cpf' has no attribute 'validar'
+tests/test_cpf.py:68: AttributeError: module 'validador.cpf' has no attribute 'validar'
+E   AttributeError: module 'validador.cpf' has no attribute 'validar'
+tests/test_cpf.py:68: AttributeError: module 'validador.cpf' has no attribute 'validar'
+E   AttributeError: module 'validador.cpf' has no attribute 'validar'
+tests/test_cpf.py:68: AttributeError: module 'validador.cpf' has no attribute 'validar'
+E   AttributeError: module 'validador.cpf' has no attribute 'validar'
+tests/test_cpf.py:80: AttributeError: module 'validador.cpf' has no attribute 'validar'
+E   AttributeError: module 'validador.cpf' has no attribute 'validar'
+tests/test_cpf.py:80: AttributeError: module 'validador.cpf' has no attribute 'validar'
+E   AttributeError: module 'validador.cpf' has no attribute 'validar'
+tests/test_cpf.py:80: AttributeError: module 'validador.cpf' has no attribute 'validar'
+E   AttributeError: module 'validador.cpf' has no attribute 'validar'
+tests/test_cpf.py:85: AttributeError: module 'validador.cpf' has no attribute 'validar'
+E   AttributeError: module 'validador.cpf' has no attribute 'validar'
+tests/test_cpf.py:85: AttributeError: module 'validador.cpf' has no attribute 'validar'
+E   AttributeError: module 'validador.cpf' has no attribute 'validar'
+tests/test_cpf.py:90: AttributeError: module 'validador.cpf' has no attribute 'validar'
+E   AttributeError: module 'validador.cpf' has no attribute 'validar'
+tests/test_cpf.py:90: AttributeError: module 'validador.cpf' has no attribute 'validar'
+E   AttributeError: module 'validador.cpf' has no attribute 'formatar'
+tests/test_cpf.py:99: AttributeError: module 'validador.cpf' has no attribute 'formatar'
+E   AttributeError: module 'validador.cpf' has no attribute 'formatar'
+tests/test_cpf.py:103: AttributeError: module 'validador.cpf' has no attribute 'formatar'
+E   AttributeError: module 'validador.cpf' has no attribute 'formatar'
+tests/test_cpf.py:108: AttributeError: module 'validador.cpf' has no attribute 'formatar'
+E   AttributeError: module 'validador.cpf' has no attribute 'validar'
+tests/test_cpf.py:117: AttributeError: module 'validador.cpf' has no attribute 'validar'
+E   AttributeError: module 'validador.cpf' has no attribute 'gerar'
+tests/test_cpf.py:121: AttributeError: module 'validador.cpf' has no attribute 'gerar'
+=========================== short test summary info ============================
+FAILED tests/test_cnpj.py::test_valor_do_caractere[0-0] - AttributeError: mod...
+FAILED tests/test_cnpj.py::test_valor_do_caractere[9-9] - AttributeError: mod...
+FAILED tests/test_cnpj.py::test_valor_do_caractere[A-17] - AttributeError: mo...
+FAILED tests/test_cnpj.py::test_valor_do_caractere[Z-42] - AttributeError: mo...
+FAILED tests/test_cnpj.py::test_calcula_os_digitos_verificadores_de_um_cnpj_numerico
+FAILED tests/test_cnpj.py::test_calcula_os_digitos_verificadores_de_um_cnpj_alfanumerico
+FAILED tests/test_cnpj.py::test_digito_verificador_e_zero_quando_o_resto_da_divisao_e_menor_que_2
+FAILED tests/test_cnpj.py::test_cnpj_valido_e_aceito[11.222.333/0001-81] - At...
+FAILED tests/test_cnpj.py::test_cnpj_valido_e_aceito[11222333000181] - Attrib...
+FAILED tests/test_cnpj.py::test_cnpj_valido_e_aceito[11.222.333/0005-05] - At...
+FAILED tests/test_cnpj.py::test_cnpj_valido_e_aceito[12.ABC.345/01DE-35] - At...
+FAILED tests/test_cnpj.py::test_cnpj_valido_e_aceito[12ABC34501DE35] - Attrib...
+FAILED tests/test_cnpj.py::test_cnpj_valido_e_aceito[12.abc.345/01de-35] - At...
+FAILED tests/test_cnpj.py::test_cnpj_com_digito_verificador_errado_e_recusado[11.222.333/0001-82]
+FAILED tests/test_cnpj.py::test_cnpj_com_digito_verificador_errado_e_recusado[12.ABC.345/01DE-36]
+FAILED tests/test_cnpj.py::test_cnpj_com_letra_nos_digitos_verificadores_e_recusado
+FAILED tests/test_cnpj.py::test_cnpj_com_tamanho_errado_e_recusado[1122233300018]
+FAILED tests/test_cnpj.py::test_cnpj_com_tamanho_errado_e_recusado[112223330001811]
+FAILED tests/test_cnpj.py::test_cnpj_com_tamanho_errado_e_recusado[] - Attrib...
+FAILED tests/test_cnpj.py::test_cnpj_com_caractere_especial_e_recusado - Attr...
+FAILED tests/test_cnpj.py::test_cnpj_com_todos_os_caracteres_iguais_e_recusado
+FAILED tests/test_cnpj.py::test_valor_que_nao_e_texto_e_recusado[None] - Attr...
+FAILED tests/test_cnpj.py::test_valor_que_nao_e_texto_e_recusado[11222333000181]
+FAILED tests/test_cnpj.py::test_formata_cnpj_numerico - AttributeError: modul...
+FAILED tests/test_cnpj.py::test_formata_cnpj_alfanumerico - AttributeError: m...
+FAILED tests/test_cnpj.py::test_formatar_cnpj_com_tamanho_errado_gera_erro - ...
+FAILED tests/test_cnpj.py::test_cnpj_numerico_gerado_e_valido_e_so_tem_numeros
+FAILED tests/test_cnpj.py::test_cnpj_alfanumerico_gerado_e_valido - Attribute...
+FAILED tests/test_cpf.py::test_calcula_os_digitos_verificadores_de_um_cpf_conhecido
+FAILED tests/test_cpf.py::test_digito_verificador_e_zero_quando_o_resto_da_divisao_e_menor_que_2
+FAILED tests/test_cpf.py::test_cpf_valido_e_aceito[52998224725] - AttributeEr...
+FAILED tests/test_cpf.py::test_cpf_valido_e_aceito[529.982.247-25] - Attribut...
+FAILED tests/test_cpf.py::test_cpf_valido_e_aceito[111.444.777-35] - Attribut...
+FAILED tests/test_cpf.py::test_cpf_valido_e_aceito[123.456.704-01] - Attribut...
+FAILED tests/test_cpf.py::test_cpf_com_digito_verificador_errado_e_recusado[529.982.247-26]
+FAILED tests/test_cpf.py::test_cpf_com_digito_verificador_errado_e_recusado[529.982.247-15]
+FAILED tests/test_cpf.py::test_cpf_com_todos_os_digitos_iguais_e_recusado[000.000.000-00]
+FAILED tests/test_cpf.py::test_cpf_com_todos_os_digitos_iguais_e_recusado[111.111.111-11]
+FAILED tests/test_cpf.py::test_cpf_com_todos_os_digitos_iguais_e_recusado[999.999.999-99]
+FAILED tests/test_cpf.py::test_cpf_com_tamanho_errado_e_recusado[5299822472]
+FAILED tests/test_cpf.py::test_cpf_com_tamanho_errado_e_recusado[529982247250]
+FAILED tests/test_cpf.py::test_cpf_com_tamanho_errado_e_recusado[] - Attribut...
+FAILED tests/test_cpf.py::test_cpf_com_letras_e_recusado[529.982.247-2A] - At...
+FAILED tests/test_cpf.py::test_cpf_com_letras_e_recusado[abc.def.ghi-jk] - At...
+FAILED tests/test_cpf.py::test_valor_que_nao_e_texto_e_recusado[None] - Attri...
+FAILED tests/test_cpf.py::test_valor_que_nao_e_texto_e_recusado[52998224725]
+FAILED tests/test_cpf.py::test_formata_cpf_com_pontos_e_traco - AttributeErro...
+FAILED tests/test_cpf.py::test_formatar_cpf_ja_formatado_mantem_o_formato - A...
+FAILED tests/test_cpf.py::test_formatar_cpf_com_tamanho_errado_gera_erro - At...
+FAILED tests/test_cpf.py::test_cpf_gerado_e_valido - AttributeError: module '...
+FAILED tests/test_cpf.py::test_cpf_gerado_tem_11_digitos - AttributeError: mo...
+51 failed in 0.14s
