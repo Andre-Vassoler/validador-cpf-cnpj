@@ -2,7 +2,7 @@
 
 Projeto A3 — Gestão e Qualidade de Software (2026.2).
 
-Valida, formata e gera CPF e CNPJ, incluindo o **CNPJ alfanumérico** (com letras), que a Receita Federal emite desde julho de 2026. É escrito em Python puro, sem dependências: só os testes usam bibliotecas externas.
+Valida, formata e gera CPF e CNPJ, incluindo o **CNPJ alfanumérico** (com letras), que a Receita Federal emite desde julho de 2026. O núcleo (`validador/`) é escrito em Python puro, sem dependências. Sobre ele há um site local: o servidor (`servidor.py`, só biblioteca padrão) e a interface (`web/`). Só os testes usam bibliotecas externas.
 
 ## Como rodar
 
@@ -14,11 +14,32 @@ python -m venv .venv
 # Linux ou Mac:       source .venv/bin/activate
 pip install -r requirements.txt
 
-pytest          # roda os 53 testes
-pytest --cov    # roda os testes e mostra a cobertura
+pytest                                   # toda a suíte
+pytest --cov=validador --cov=servidor    # com cobertura de instruções e ramos
 ```
 
-## Como usar
+Resultado esperado: os testes passam, com 4 marcados como `xfail`. Eles reproduzem o defeito conhecido **F-01** (CNPJ com letra Unicode, como `ı`, é aceito) e somem quando o defeito for corrigido.
+
+## O site
+
+```bash
+python servidor.py          # ou: iniciar.bat (Windows) / ./iniciar.sh (Linux e Mac)
+```
+
+Abre `http://127.0.0.1:8000/` no navegador. Se a porta estiver ocupada, o servidor tenta a próxima. Ele só aceita conexões da própria máquina e não registra no log o número digitado.
+
+### API (JSON)
+
+| Método e rota | Corpo | Resposta |
+| --- | --- | --- |
+| `GET /api/status` | — | `{"ok": true}` |
+| `POST /api/validar` | `{"tipo": "cpf" ou "cnpj", "numero": "..."}` | `valido`, `motivo` e `conta` (pesos, soma, resto e dígito de cada dígito verificador) |
+| `POST /api/formatar` | `{"tipo": ..., "numero": "..."}` | `formatado` |
+| `POST /api/gerar` | `{"tipo": ..., "alfanumerico": true ou false}` | `numero` e `formatado` |
+
+Limites: corpo de até 4096 bytes e número de até 64 caracteres.
+
+## Como usar o pacote
 
 ```python
 >>> from validador import cpf, cnpj
@@ -30,20 +51,40 @@ False
 True
 >>> cnpj.formatar("12abc34501de35")
 '12.ABC.345/01DE-35'
->>> cpf.gerar()                             # CPF válido aleatório
-'52601815906'
 ```
 
 ## Estrutura
 
 ```
-validador/cpf.py      regras do CPF
-validador/cnpj.py     regras do CNPJ (numérico e alfanumérico)
-tests/test_cpf.py     testes do CPF
-tests/test_cnpj.py    testes do CNPJ
-tests/conftest.py     semente fixa do sorteio (testes repetíveis)
-docs/evidencias/      saída dos testes em cada etapa
+validador/cpf.py                 regras do CPF
+validador/cnpj.py                regras do CNPJ (numérico e alfanumérico)
+servidor.py                      servidor local e API (explica o motivo e mostra a conta)
+web/                             interface: index.html, style.css, app.js
+features/validador.feature       cenários BDD em português (Gherkin)
+tests/test_cpf.py                testes do CPF (TDD, primeira etapa)
+tests/test_cnpj.py               testes do CNPJ (TDD, primeira etapa)
+tests/test_caixa_preta.py        partição de equivalência e valor limite
+tests/test_servidor.py           API e servidor HTTP de verdade
+tests/test_bdd.py                executa os cenários de features/
+tests/test_propriedades.py       testes de propriedade (Hypothesis) com oráculo independente
+tests/conftest.py                semente fixa do sorteio (testes repetíveis)
+docs/oraculo_valores_limite.py   calcula os casos limite sem usar o pacote
+docs/experimento/                análise do poder de detecção da regra (entregável 10)
+docs/evidencias/                 saída das medições citadas no relatório
+iniciar.bat, iniciar.sh          atalhos para subir o site
 ```
+
+## Medições de qualidade
+
+```bash
+pytest --cov=validador --cov=servidor --cov-branch   # cobertura
+radon cc -s -a validador/ servidor.py                # complexidade ciclomática
+ruff check .                                         # análise estática
+mutmut run && mutmut results                         # mutation testing (Linux, Mac ou WSL)
+python docs/experimento/analise_regra_mod11.py       # poder de detecção do dígito verificador
+```
+
+`radon`, `ruff` e `mutmut==3.8.1` não estão no `requirements.txt` porque só servem para medir: `pip install radon ruff mutmut==3.8.1`.
 
 ## As regras, em resumo
 
@@ -58,61 +99,3 @@ Os dois documentos terminam com 2 **dígitos verificadores**, calculados pelo "m
 | Exemplo válido | 529.982.247-25 | 12.ABC.345/01DE-35 |
 
 A conta completa, passo a passo, está no comentário do topo de `validador/cpf.py` e `validador/cnpj.py`.
-
-## Primeira etapa de testes
-
-São 53 testes unitários com pytest, escritos **antes** do código (TDD).
-
-| O que é testado | Exemplos |
-| --- | --- |
-| Cálculo dos dígitos verificadores | 529.982.247 → 25 · 12.ABC.345/01DE → 35 · resto menor que 2 → dígito 0 |
-| Documentos aceitos | com e sem pontuação, CNPJ com letras, CNPJ com letras minúsculas |
-| Documentos recusados | dígito errado, todos os dígitos iguais, tamanho errado, letra no CPF, letra nos dígitos do CNPJ, caractere especial, valor que não é texto |
-| Formatação | coloca a pontuação; tamanho errado gera erro |
-| Geração | o documento gerado é válido; bases como 000000000 são descartadas |
-
-### Como a etapa aconteceu
-
-As saídas de cada passo estão em `docs/evidencias/`.
-
-| Passo | Resultado | Evidência |
-| --- | --- | --- |
-| 1. Red: testes escritos antes do código | 51 testes, todos falhando | `1-red-testes-falhando.txt` |
-| 2. Green: código escrito | 51 passando, cobertura de 98%: 2 caminhos sem teste (o gerador sortear uma base proibida, como 000000000) | `2-cobertura-98-dois-caminhos-sem-teste.txt` |
-| 3. Testes para os 2 caminhos | 53 passando | `3-green-53-testes-passando.txt` |
-| 4. Cobertura final | 100% das linhas e dos branches | `4-cobertura-100.txt` |
-
-### Decisões de projeto
-
-- Aceita o documento com ou sem pontuação (`.`, `-`, `/` e espaços).
-- CNPJ com letras minúsculas é aceito e convertido para maiúsculas.
-- Documento com todos os caracteres iguais (000.000.000-00) é recusado, mesmo passando na conta.
-- `formatar()` só confere o formato; quem confere os dígitos é `validar()`.
-- Os testes fixam a semente do sorteio (`tests/conftest.py`), para cada execução dar o mesmo resultado.
-
-## Próxima etapa: testar além da cobertura
-
-Cobertura de 100% quer dizer que todo o código rodou durante os testes, não que os testes pegariam um erro. A linha de base com o **mutmut** — que planta pequenos erros no código e vê se algum teste falha — mostra isso:
-
-| Medida | Primeira etapa |
-| --- | --- |
-| Cobertura de linhas e branches | 100% |
-| Erros plantados pelo mutmut | 192 |
-| Erros que nenhum teste percebeu | 15 |
-| Mutation score | 92,2% |
-
-Três exemplos de erros que passaram:
-
-1. **`resto < 2` virou `resto <= 2`** (CPF e CNPJ). Nenhum teste usa um documento em que o resto dá 2, ou seja, com dígito verificador 9. Com esse erro, CPFs e CNPJs reais com dígito 9 seriam recusados.
-2. **`and` virou `or` na conferência de formato do CNPJ.** O teste com `@` falha por outro motivo (o dígito verificador também não bate), então a regra de formato nunca foi testada sozinha.
-3. **O gerador alfanumérico passou a gerar só números.** O teste confere se o CNPJ gerado é válido, mas não se ele tem letras.
-
-A lista completa está em `docs/evidencias/5-linha-de-base-mutmut.txt`. Para reproduzir (Linux, Mac ou WSL no Windows — o mutmut não roda direto no Windows):
-
-```bash
-pip install mutmut
-mutmut run
-mutmut results
-```
-
-Na próxima etapa entram testes de valor limite e de propriedade (Hypothesis), e o mutmut é rodado de novo para comparar o antes e o depois.
