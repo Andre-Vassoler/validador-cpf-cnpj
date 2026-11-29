@@ -1,0 +1,19 @@
+Evidência 14 - reprodução da linha de base do mutmut em 29/11/2026
+Suíte: só os 53 testes da primeira etapa (test_cpf.py e test_cnpj.py). Mesmo código de validador/.
+Resultado: 192 mutantes, 177 mortos, 15 sobreviventes, 92,2% - igual à evidência 5.
+
+    validador.cpf.x_limpar__mutmut_17: survived
+    validador.cpf.x_limpar__mutmut_18: survived
+    validador.cpf.x_calcular_digito__mutmut_27: survived
+    validador.cpf.x_calcular_digito__mutmut_28: survived
+    validador.cpf.x_formatar__mutmut_5: survived
+    validador.cpf.x_gerar__mutmut_9: survived
+    validador.cnpj.x_limpar__mutmut_1: survived
+    validador.cnpj.x__tem_formato_de_cnpj__mutmut_4: survived
+    validador.cnpj.x__tem_formato_de_cnpj__mutmut_5: survived
+    validador.cnpj.x__tem_formato_de_cnpj__mutmut_6: survived
+    validador.cnpj.x_calcular_digito__mutmut_24: survived
+    validador.cnpj.x_calcular_digito__mutmut_25: survived
+    validador.cnpj.x_formatar__mutmut_5: survived
+    validador.cnpj.x_gerar__mutmut_3: survived
+    validador.cnpj.x_gerar__mutmut_13: survived

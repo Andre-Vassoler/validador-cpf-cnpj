@@ -1,0 +1,12 @@
+Evidência 16 - correção do F-01 testada em uma CÓPIA do projeto, 29/11/2026 (o código entregue NÃO foi alterado)
+Mudança testada em validador/cnpj.py, função limpar():
+    return cnpj.upper()   ->   return cnpj.upper() if cnpj.isascii() else cnpj
+
+Comando: pytest --runxfail   (roda os testes marcados com xfail como testes normais)
+
+...........................................                              [100%]
+187 passed in 4.19s
+
+Comando: pytest --cov=validador --cov-branch
+validador/cnpj.py          49      0     16      0   100%
+TOTAL                      87      0     26      0   100%

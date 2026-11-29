@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Validador de CPF e CNPJ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <h1>Validador de CPF e CNPJ</h1>
+    <p id="status" class="status" role="status">Verificando o servidor…</p>
+  </header>
+
+  <main>
+    <div class="abas" role="tablist">
+      <button id="aba-validar" class="aba ativa" role="tab" aria-selected="true" aria-controls="painel-validar">Validar</button>
+      <button id="aba-gerar" class="aba" role="tab" aria-selected="false" aria-controls="painel-gerar">Gerar</button>
+    </div>
+
+    <section id="painel-validar" class="painel" role="tabpanel" aria-labelledby="aba-validar">
+      <form id="form-validar">
+        <label for="tipo">Documento</label>
+        <select id="tipo">
+          <option value="cpf">CPF</option>
+          <option value="cnpj">CNPJ (numérico ou com letras)</option>
+        </select>
+        <label for="numero">Número</label>
+        <input id="numero" autocomplete="off" maxlength="64" placeholder="529.982.247-25 ou 12.ABC.345/01DE-35">
+        <button type="submit">Validar</button>
+      </form>
+      <p class="exemplos">Exemplos:
+        <button type="button" class="exemplo" data-tipo="cpf" data-numero="529.982.247-25">529.982.247-25</button>
+        <button type="button" class="exemplo" data-tipo="cpf" data-numero="529.982.247-26">529.982.247-26</button>
+        <button type="button" class="exemplo" data-tipo="cnpj" data-numero="12.ABC.345/01DE-35">12.ABC.345/01DE-35</button>
+      </p>
+      <div id="resultado" class="resultado" aria-live="polite" hidden></div>
+    </section>
+
+    <section id="painel-gerar" class="painel" role="tabpanel" aria-labelledby="aba-gerar" hidden>
+      <form id="form-gerar">
+        <label for="tipo-gerar">Gerar</label>
+        <select id="tipo-gerar">
+          <option value="cpf">CPF</option>
+          <option value="cnpj">CNPJ numérico</option>
+          <option value="cnpj-letras">CNPJ com letras</option>
+        </select>
+        <button type="submit">Gerar</button>
+      </form>
+      <div id="gerado" class="resultado" aria-live="polite" hidden>
+        <p class="numero-gerado" id="numero-gerado"></p>
+        <button type="button" id="validar-gerado">Validar este número</button>
+      </div>
+      <p class="aviso">Números gerados são só para testes. Não use como documento de verdade.</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

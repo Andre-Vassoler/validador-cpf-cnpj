@@ -1,0 +1,48 @@
+== 1. Conferência do oráculo ==
+  CPF 529.982.247-25: somas 295 e 347, DV 25 (confere)
+  CNPJ 12.ABC.345/01DE-35: soma 459, DV 35 (confere)
+
+== 2. Poder de detecção da regra (conta exata) ==
+  CPF:
+    troca de 1 caractere na base: 178,512,392 de 81,000,000,000 não detectadas = 0,22%  (amostra força bruta: 0.23%)
+    troca de 1 caractere em qualquer posição (com DVs): 0,18%
+    inversão de vizinhos na base: 11,900,830 de 7,200,000,000 = 0,17%  (amostra força bruta: 0.12%)
+  CNPJ numérico:
+    troca de 1 caractere na base: 44,628,098,700 de 108,000,000,000,000 não detectadas = 0,04%  (amostra força bruta: 0.04%)
+    troca de 1 caractere em qualquer posição (com DVs): 0,04%
+    inversão de vizinhos na base: 13,388,429,516 de 9,900,000,000,000 = 0,14%  (amostra força bruta: 0.11%)
+  CNPJ alfanumérico:
+    troca de 1 caractere na base: 136,601,572,934,742,353,708 de 1,990,120,162,095,079,096,320 não detectadas = 6,86%  (amostra força bruta: 6.87%)
+    troca de 1 caractere em qualquer posição (com DVs): 6,58%
+    inversão de vizinhos na base: 3,523,448,953,554,141,384 de 50,674,355,979,272,847,360 = 6,95%  (amostra força bruta: 7.06%)
+
+== 3. Classes módulo 11 do CNPJ alfanumérico ==
+  resto  0: 0 F Q
+  resto  1: 1 G R
+  resto  2: 2 H S
+  resto  3: 3 I T
+  resto  4: 4 J U
+  resto  5: 5 K V
+  resto  6: 6 A L W
+  resto  7: 7 B M X
+  resto  8: 8 C N Y
+  resto  9: 9 D O Z
+  resto 10: E P
+  pares que nunca são detectados em nenhuma posição: 43
+    0<->F, 0<->Q, 1<->G, 1<->R, 2<->H, 2<->S, 3<->I, 3<->T, 4<->J, 4<->U, 5<->K, 5<->V, 6<->A, 6<->L, 6<->W, 7<->B, 7<->M, 7<->X, 8<->C, 8<->N, 8<->Y, 9<->D, 9<->O, 9<->Z, A<->L, A<->W, B<->M, B<->X, C<->N, C<->Y, D<->O, D<->Z, E<->P, F<->Q, G<->R, H<->S, I<->T, J<->U, K<->V, L<->W, M<->X, N<->Y, O<->Z
+  12ABC34501DE35 -> 12ABC34501OE35: válido? True
+  12ABC34501DE35 -> 126BC34501DE35: válido? True
+  12ABC34501DE35 -> 12ABC345Q1DE35: válido? True
+
+== 4. Caracteres Unicode que viram ASCII com upper() ==
+  Python 3.13.18, Unicode 15.1.0: 10 caracteres
+    U+00DF LATIN SMALL LETTER SHARP S -> 'SS' (tamanho 2)
+    U+0131 LATIN SMALL LETTER DOTLESS I -> 'I' (tamanho 1)
+    U+017F LATIN SMALL LETTER LONG S -> 'S' (tamanho 1)
+    U+FB00 LATIN SMALL LIGATURE FF -> 'FF' (tamanho 2)
+    U+FB01 LATIN SMALL LIGATURE FI -> 'FI' (tamanho 2)
+    U+FB02 LATIN SMALL LIGATURE FL -> 'FL' (tamanho 2)
+    U+FB03 LATIN SMALL LIGATURE FFI -> 'FFI' (tamanho 3)
+    U+FB04 LATIN SMALL LIGATURE FFL -> 'FFL' (tamanho 3)
+    U+FB05 LATIN SMALL LIGATURE LONG S T -> 'ST' (tamanho 2)
+    U+FB06 LATIN SMALL LIGATURE ST -> 'ST' (tamanho 2)

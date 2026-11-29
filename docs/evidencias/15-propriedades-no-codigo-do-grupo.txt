@@ -1,0 +1,21 @@
+Evidência 15 - testes de propriedade no código do grupo, 29/11/2026
+Comando 1: pytest tests/test_propriedades.py -rx        (resultado normal, com os xfail do F-01)
+
+...x.x...                                                                [100%]
+=========================== short test summary info ============================
+XFAIL tests/test_propriedades.py::test_p2_cnpj_ligaduras_nao_viram_cnpj - F-01: cnpj.limpar() usa upper() antes de conferir o formato
+XFAIL tests/test_propriedades.py::test_p2_cnpj_letra_unicode_que_vira_ascii_e_recusada - F-01: cnpj.limpar() usa upper() antes de conferir o formato
+7 passed, 2 xfailed in 1.86s
+
+Comando 2: pytest tests/test_propriedades.py --runxfail   (mostra os contraexemplos que o Hypothesis achou)
+
+E       AssertionError: aceitou 'ß000000000043'
+E           # The test always failed when commented parts were varied together.
+E       AssertionError: aceitou '12ABı34501DE42'
+FAILED tests/test_propriedades.py::test_p2_cnpj_ligaduras_nao_viram_cnpj - As...
+FAILED tests/test_propriedades.py::test_p2_cnpj_letra_unicode_que_vira_ascii_e_recusada
+2 failed, 7 passed in 1.95s
+
+Leitura: 7 de 9 propriedades valem. As 2 que falham são o F-01: '12ABı34501DE42' é aceito, e
+'ß000000000043', com 13 caracteres, também é aceito como CNPJ porque upper() transforma ß em SS.
+O CPF recusa dígitos Unicode (٥, ５, ², ...) porque o código compara cada caractere com '0123456789'.

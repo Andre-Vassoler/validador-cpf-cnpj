@@ -1,0 +1,14 @@
+Evidência 11 - cobertura de instruções e ramos, 29/11/2026, Python 3.13.18
+Comando: pytest --cov=validador --cov=servidor --cov-branch --cov-report=term-missing
+
+_______________ coverage: platform linux, python 3.13.18-final-0 _______________
+
+Name                    Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------------------
+servidor.py               158     27     46      4    84%   125-126, 128, 155, 186-188, 190-191, 215-233, 237
+validador/__init__.py       2      0      0      0   100%
+validador/cnpj.py          49      0     16      0   100%
+validador/cpf.py           36      0     10      0   100%
+-------------------------------------------------------------------
+TOTAL                     245     27     72      4    90%
+183 passed, 4 xfailed in 5.52s
