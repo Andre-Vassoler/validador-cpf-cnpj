@@ -1,0 +1,25 @@
+Evidência 13 - análise estática (ruff 0.16.9), regras E, F e W, 100 colunas, 29/11/2026
+Comando: ruff check validador/  e  ruff check .
+
+== validador/
+All checks passed!
+
+== projeto inteiro
+docs/experimento/analise_regra_mod11.py:82:101: E501 Line too long (111 > 100)
+docs/experimento/analise_regra_mod11.py:223:9: E741 Ambiguous variable name: `l`
+docs/experimento/analise_regra_mod11.py:270:101: E501 Line too long (107 > 100)
+docs/experimento/implementacoes_de_referencia/com_defeitos/validador/cnpj.py:17:101: E501 Line too long (108 > 100)
+docs/experimento/implementacoes_de_referencia/corrigida/validador/cnpj.py:17:101: E501 Line too long (108 > 100)
+docs/oraculo_valores_limite.py:91:101: E501 Line too long (105 > 100)
+servidor.py:109:101: E501 Line too long (102 > 100)
+servidor.py:165:101: E501 Line too long (102 > 100)
+servidor.py:190:101: E501 Line too long (103 > 100)
+servidor.py:205:101: E501 Line too long (101 > 100)
+servidor.py:206:101: E501 Line too long (112 > 100)
+tests/test_caixa_preta.py:78:101: E501 Line too long (103 > 100)
+tests/test_propriedades.py:129:101: E501 Line too long (106 > 100)
+tests/test_servidor.py:125:101: E501 Line too long (116 > 100)
+tests/test_servidor.py:174:101: E501 Line too long (103 > 100)
+tests/test_servidor.py:184:101: E501 Line too long (121 > 100)
+tests/test_servidor.py:223:101: E501 Line too long (111 > 100)
+Found 17 errors.

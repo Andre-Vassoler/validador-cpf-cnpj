@@ -1,0 +1,40 @@
+Evidência 12 - complexidade ciclomática (radon 6.0.1), 29/11/2026
+Comando: radon cc -s -a validador/ servidor.py
+
+validador/cpf.py
+    F 55:0 validar - A (4)
+    F 83:0 gerar - A (4)
+    F 31:0 _tem_formato_de_cpf - A (3)
+    F 36:0 calcular_digito - A (3)
+    F 72:0 formatar - A (2)
+    F 26:0 limpar - A (1)
+    F 48:0 calcular_digitos_verificadores - A (1)
+validador/cnpj.py
+    F 39:0 _tem_formato_de_cnpj - A (5)
+    F 98:0 gerar - A (5)
+    F 52:0 calcular_digito - A (4)
+    F 70:0 validar - A (4)
+    F 29:0 limpar - A (2)
+    F 87:0 formatar - A (2)
+    F 47:0 valor_do_caractere - A (1)
+    F 63:0 calcular_digitos_verificadores - A (1)
+servidor.py
+    F 142:0 tratar - C (18)
+    F 84:0 explicar_cnpj - B (7)
+    F 214:0 main - B (7)
+    F 69:0 explicar_cpf - A (5)
+    F 122:0 _ler_json - A (4)
+    F 132:0 _arquivo - A (4)
+    M 183:4 Manipulador.do_POST - A (4)
+    F 54:0 _conta_do_digito - A (3)
+    F 60:0 _pesos_cnpj - A (3)
+    F 103:0 _resultado - A (3)
+    C 177:0 Manipulador - A (3)
+    M 195:4 Manipulador._responder - A (2)
+    M 204:4 Manipulador.log_message - A (2)
+    F 117:0 _json - A (1)
+    F 209:0 criar_servidor - A (1)
+    M 180:4 Manipulador.do_GET - A (1)
+
+31 blocks (classes, functions, methods) analyzed.
+Average complexity: A (3.5483870967741935)

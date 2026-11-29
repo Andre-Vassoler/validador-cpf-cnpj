@@ -1,0 +1,47 @@
+Evidência 7 - validação dos testes de propriedade (entregável 10), gerada em 28/11/2026
+Python 3.13.18, hypothesis 6.170.23
+
+Os testes foram rodados contra DUAS implementações de referência escritas só para esta conferência
+(NÃO é o código do grupo): uma corrigida e uma com defeitos plantados de propósito:
+  - cnpj.limpar() com upper() sem checar isascii()  (mesma causa do F-01)
+  - cpf.validar() com str.isdigit() + int()          (aceita dígitos Unicode)
+Código das referências: docs/experimento/implementacoes_de_referencia/
+Objetivo: provar que os testes reprovam código com esses defeitos e aprovam código sem eles.
+
+== 1. Referência corrigida ==
+.........                                                                [100%]
+9 passed in 1.67s
+
+== 2. Referência com defeitos plantados ==
+    | ValueError: invalid literal for int() with base 10: '²'
+    | AssertionError: divergência em '٥2998224725'
+E       AssertionError: aceitou 'ß000000000043'
+E           # The test always failed when commented parts were varied together.
+    | ValueError: invalid literal for int() with base 10: '፭'
+    |     # The test always failed when commented parts were varied together.
+    | AssertionError: aceitou '٥2998224725'
+    |     # The test always failed when commented parts were varied together.
+E       AssertionError: aceitou '12ABı34501DE42'
+FAILED tests/test_propriedades.py::test_p2_cpf_concorda_com_oraculo - Excepti...
+FAILED tests/test_propriedades.py::test_p2_cnpj_ligaduras_nao_viram_cnpj - As...
+FAILED tests/test_propriedades.py::test_p2_cpf_digito_unicode_de_mesmo_valor_e_recusado
+FAILED tests/test_propriedades.py::test_p2_cnpj_letra_unicode_que_vira_ascii_e_recusada
+4 failed, 5 passed in 2.96s
+
+== 3. Mesma referência com defeitos, SEM nenhum exemplo fixo (@example removido) ==
+   Mostra que o Hypothesis acha os contraexemplos sozinho, sem receber o caso do F-01.
+    | ValueError: invalid literal for int() with base 10: '²'
+    | AssertionError: divergência em '٥2998224725'
+E       AssertionError: aceitou 'ß000000000043'
+E           # The test always failed when commented parts were varied together.
+    | ValueError: invalid literal for int() with base 10: '፭'
+    |     # The test always failed when commented parts were varied together.
+    | AssertionError: aceitou '٥2998224725'
+    |     # The test always failed when commented parts were varied together.
+E       AssertionError: aceitou 'ı2ABC34501DE42'
+E           # The test always failed when commented parts were varied together.
+FAILED tests/test_sem_exemplos.py::test_p2_cpf_concorda_com_oraculo - Excepti...
+FAILED tests/test_sem_exemplos.py::test_p2_cnpj_ligaduras_nao_viram_cnpj - As...
+FAILED tests/test_sem_exemplos.py::test_p2_cpf_digito_unicode_de_mesmo_valor_e_recusado
+FAILED tests/test_sem_exemplos.py::test_p2_cnpj_letra_unicode_que_vira_ascii_e_recusada
+4 failed, 5 passed in 3.20s

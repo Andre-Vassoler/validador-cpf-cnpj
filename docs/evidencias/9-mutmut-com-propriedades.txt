@@ -1,0 +1,17 @@
+Evidência 9 - mutation testing com os testes de propriedade (medição 2 do entregável 10)
+Data: 29/11/2026 · Python 3.13.18 · mutmut 3.8.1 · Linux
+Suíte medida: 178 testes + 9 testes de propriedade (tests/test_propriedades.py) = 187
+Comando: mutmut run && mutmut results
+
+Mutantes gerados: 192
+Mortos pelos testes: 186
+Sobreviventes: 6 (os mesmos da medição 1)
+Mutation score: 96,9%
+
+Sobreviventes:
+    validador.cpf.x_limpar__mutmut_17: survived
+    validador.cpf.x_limpar__mutmut_18: survived
+    validador.cpf.x_gerar__mutmut_9: survived
+    validador.cnpj.x__tem_formato_de_cnpj__mutmut_4: survived
+    validador.cnpj.x_formatar__mutmut_5: survived
+    validador.cnpj.x_gerar__mutmut_13: survived
